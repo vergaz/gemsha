@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gemsha Service — Professional Cleaning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F4EE;
+    --deep: #1A1A14;
+    --forest: #2D4A35;
+    --forest-light: #4A7A59;
+    --gold: #C8A96E;
+    --gold-light: #E8D5A8;
+    --muted: #6B6860;
+    --white: #FFFFFF;
+    --border: rgba(26,26,20,0.12);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--deep);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(247,244,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--forest);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--forest); }
+  .nav-cta {
+    background: var(--forest);
+    color: var(--white) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    font-size: 0.8rem !important;
+  }
+  .nav-cta:hover { background: var(--forest-light); color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 5rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(45,74,53,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.75rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--forest-light); margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 5vw, 5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--forest);
+  }
+  .hero-sub {
+    font-size: 1rem; font-weight: 300;
+    color: var(--muted); max-width: 420px;
+    margin-bottom: 2.5rem; line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--forest);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--forest-light); transform: translateY(-1px); }
+  .btn-secondary {
+    color: var(--forest);
+    font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.03em;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: gap 0.2s;
+  }
+  .btn-secondary:hover { gap: 0.7rem; }
+
+  /* Hero visual */
+  .hero-visual {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    position: relative;
+  }
+  .hero-stat-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; gap: 1.25rem;
+  }
+  .hero-stat-card:nth-child(2) { margin-left: 3rem; }
+  .stat-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(45,74,53,0.08);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .stat-icon svg { width: 22px; height: 22px; stroke: var(--forest); fill: none; stroke-width: 1.5; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 600;
+    color: var(--forest); line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .hero-badge {
+    position: absolute; bottom: -1rem; right: 1rem;
+    background: var(--gold);
+    color: var(--deep);
+    padding: 0.6rem 1.2rem;
+    border-radius: 2px;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .section-label::after { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 600; line-height: 1.15;
+    color: var(--deep);
+    max-width: 540px;
+  }
+  .section-title em { font-style: italic; color: var(--forest); }
+
+  /* SERVICES */
+  .services { background: var(--white); }
+  .services-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 4rem;
+    gap: 2rem; flex-wrap: wrap;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+  }
+  .service-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    height: 2px; width: 0;
+    background: var(--forest);
+    transition: width 0.3s ease;
+  }
+  .service-card:hover { background: var(--cream); }
+  .service-card:hover::after { width: 100%; }
+  .service-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .service-icon svg { width: 20px; height: 20px; stroke: var(--forest); fill: none; stroke-width: 1.5; }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--deep); margin-bottom: 0.5rem;
+  }
+  .service-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+  /* WHY US */
+  .why { background: var(--cream); }
+  .why-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .why-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 2rem; }
+  .why-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .why-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem; font-weight: 600;
+    color: var(--gold-light); line-height: 1;
+    min-width: 2.5rem;
+  }
+  .why-text strong {
+    display: block; font-size: 0.95rem; font-weight: 500;
+    color: var(--deep); margin-bottom: 0.2rem;
+  }
+  .why-text span { font-size: 0.875rem; color: var(--muted); }
+  .why-visual {
+    background: var(--forest);
+    border-radius: 4px;
+    padding: 3rem 2.5rem;
+    color: var(--white);
+  }
+  .why-visual-title {
+    font-family: var(--font-display);
+    font-size: 1.75rem; font-weight: 600;
+    font-style: italic; margin-bottom: 2rem;
+    line-height: 1.3;
+    color: var(--gold-light);
+  }
+  .testimonial-text { font-size: 0.9rem; line-height: 1.8; color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; }
+  .testimonial-author { font-size: 0.8rem; color: var(--gold); font-weight: 500; letter-spacing: 0.04em; }
+
+  /* CONTACT */
+  .contact { background: var(--deep); color: var(--white); }
+  .contact .section-label { color: var(--gold); }
+  .contact .section-label::after { background: var(--gold); }
+  .contact .section-title { color: var(--white); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 4rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.75rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); margin-top: 8px; flex-shrink: 0;
+  }
+  .contact-item-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+  .contact-item-value { font-size: 0.95rem; color: rgba(255,255,255,0.85); }
+  .contact-item-value a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(200,169,110,0.4); }
+  .contact-item-value a:hover { color: var(--gold); }
+
+  /* form */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--deep); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    background: var(--gold);
+    color: var(--deep);
+    border: none;
+    padding: 1rem 2rem;
+    font-family: var(--font-body);
+    font-size: 0.875rem; font-weight: 500;
+    letter-spacing: 0.04em;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    text-align: center;
+  }
+  .form-submit:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: #111108;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    padding: 2rem 3rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+  footer span { color: var(--gold); }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; min-height: auto; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Gemsha<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ontario, Canada</div>
+    <h1 class="hero-title">
+      Professional<br />
+      cleaning for<br />
+      <em>exceptional</em> spaces.
+    </h1>
+    <p class="hero-sub">Trusted residential and commercial cleaning services delivered with care, precision, and a commitment to your complete satisfaction.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Cleaning</a>
+      <a href="#services" class="btn-secondary">View services →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-stat-card fade-in">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Homes cleaned</div>
+      </div>
+    </div>
+    <div class="hero-stat-card fade-in">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfaction guaranteed</div>
+      </div>
+    </div>
+    <div class="hero-badge">Trusted since day one</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What we offer</div>
+      <h2 class="section-title">Cleaning solutions for every <em>need</em></h2>
+    </div>
+    <a href="#contact" class="btn-secondary">Request a service →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </div>
+      <div class="service-name">Residential Cleaning</div>
+      <p class="service-desc">Thorough cleaning for your home — kitchens, bathrooms, bedrooms, and living areas done with care.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="service-name">Commercial Cleaning</div>
+      <p class="service-desc">Professional upkeep for businesses, retail spaces, and facilities — maintaining a polished environment.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </div>
+      <div class="service-name">Deep Cleaning</div>
+      <p class="service-desc">A top-to-bottom intensive clean — tackling built-up grime, grout, appliances, and overlooked corners.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6h6v6"/></svg>
+      </div>
+      <div class="service-name">Move-In / Move-Out</div>
+      <p class="service-desc">Stress-free transitions. We leave the property spotless — ready for new occupants or a fresh start.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+      </div>
+      <div class="service-name">Office Cleaning</div>
+      <p class="service-desc">Keep your team's workspace clean, organized, and productive — scheduled around your business hours.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <div class="service-name">Sanitization Services</div>
+      <p class="service-desc">Hospital-grade disinfection for high-touch surfaces — protecting your family or team's health.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div>
+      <div class="section-label">Why Gemsha</div>
+      <h2 class="section-title">Built on trust, delivered with <em>excellence</em></h2>
+      <div class="why-list">
+        <div class="why-item fade-in">
+          <div class="why-num">01</div>
+          <div class="why-text">
+            <strong>Professional &amp; Reliable Team</strong>
+            <span>Experienced cleaners who show up on time and get the job done right.</span>
+          </div>
+        </div>
+        <div class="why-item fade-in">
+          <div class="why-num">02</div>
+          <div class="why-text">
+            <strong>Flexible Scheduling</strong>
+            <span>We work around your calendar — mornings, evenings, and weekends available.</span>
+          </div>
+        </div>
+        <div class="why-item fade-in">
+          <div class="why-num">03</div>
+          <div class="why-text">
+            <strong>Affordable Pricing</strong>
+            <span>Transparent, competitive rates with no hidden fees or surprises.</span>
+          </div>
+        </div>
+        <div class="why-item fade-in">
+          <div class="why-num">04</div>
+          <div class="why-text">
+            <strong>Customer-Focused Service</strong>
+            <span>Your satisfaction is our measure of success — every single visit.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual fade-in">
+      <div class="why-visual-title">"The team left our home absolutely spotless."</div>
+      <p class="testimonial-text">From the first call to the final clean, Gemsha was professional and thorough. They handled our move-out clean flawlessly and we got our full deposit back. Cannot recommend them enough.</p>
+      <div class="testimonial-author">— Sarah M., Mississauga, ON</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2 class="section-title">Ready for a spotless <em>space?</em></h2>
+  <div class="contact-inner">
+    <div class="contact-info fade-in">
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-value"><a href="tel:+19057161113">+1 (905) 716-1113</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value"><a href="mailto:gemshaservice@gmail.com">gemshaservice@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">Ontario, Canada</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-item-label">Hours</div>
+          <div class="contact-item-value">Mon – Sat: 8am – 7pm</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fade-in">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Jane" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+1 (416) 000-0000" />
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option value="" disabled selected>Select a service…</option>
+          <option>Residential Cleaning</option>
+          <option>Commercial Cleaning</option>
+          <option>Deep Cleaning</option>
+          <option>Move-In / Move-Out Cleaning</option>
+          <option>Office Cleaning</option>
+          <option>Sanitization Services</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your space and any special requirements…"></textarea>
+      </div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2024 <span>Gemsha Service</span>. Professional Cleaning — Ontario, Canada.
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  document.querySelector('.form-submit').addEventListener('click', () => {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#4A7A59';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
